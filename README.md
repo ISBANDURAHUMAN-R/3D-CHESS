@@ -20,35 +20,35 @@ Wizard's Chess 3D is a browser-based three-dimensional chess game set inside a v
 ```mermaid
 graph TD
     subgraph UIControls ["User Interaction Layer"]
-        MouseRay[Raycaster 3D Picking] --> Selection[Piece Selection & Move Target]
-        CamControl[Orbit Controls & Presets] --> Camera[Perspective Camera]
+        MouseRay["Raycaster 3D Picking"] --> Selection["Piece Selection &<br/>Move Target"]
+        CamControl["Orbit Controls & Presets"] --> Camera["Perspective Camera"]
     end
 
     subgraph ChessCore ["Rules & AI Validation"]
-        Selection --> RuleEngine[chess.js Rules Engine]
-        MoveValidator{Legal Move?}
+        Selection --> RuleEngine["chess.js Rules Engine"]
+        MoveValidator{"Legal Move?"}
         RuleEngine --> MoveValidator
-        MoveValidator -- No --> Reject[Shake Animation & Error Tone]
-        MoveValidator -- Yes --> MoveExecute[Execute State Mutation]
-        TurnCheck{Turn Complete?}
+        MoveValidator -- No --> Reject["Shake Animation &<br/>Error Tone"]
+        MoveValidator -- Yes --> MoveExecute["Execute State Mutation"]
+        TurnCheck{"Turn Complete?"}
         MoveExecute --> TurnCheck
-        TurnCheck -- AI Mode --> MinimaxAI[Heuristic Minimax AI<br/>Alpha-Beta Pruning]
+        TurnCheck -- AI Mode --> MinimaxAI["Heuristic Minimax AI<br/>Alpha-Beta Pruning"]
         MinimaxAI --> MoveExecute
     end
 
     subgraph GraphicsEngine ["Three.js 3D Render Loop"]
-        MoveExecute --> PieceTween[GSAP / Linear Move Interpolation]
-        CaptureCheck{Piece Captured?}
+        MoveExecute --> PieceTween["GSAP / Linear Move<br/>Interpolation"]
+        CaptureCheck{"Piece Captured?"}
         MoveExecute --> CaptureCheck
-        CaptureCheck -- Yes --> FractureSim[Debris Physics & Shatter FX]
-        PieceTween --> SceneGraph[Gothic Cathedral Scene Graph]
+        CaptureCheck -- Yes --> FractureSim["Debris Physics &<br/>Shatter FX"]
+        PieceTween --> SceneGraph["Gothic Cathedral<br/>Scene Graph"]
         FractureSim --> SceneGraph
-        SceneGraph --> WebGL[WebGLRenderer Pass]
+        SceneGraph --> WebGL["WebGLRenderer Pass"]
     end
 
     subgraph AudioEngine ["Procedural Audio Synth"]
-        MoveExecute --> SlideAudio[Wood/Stone Slide Oscillator]
-        FractureSim --> ImpactAudio[Noise Buffer & Shatter Transient]
+        MoveExecute --> SlideAudio["Wood/Stone Slide<br/>Oscillator"]
+        FractureSim --> ImpactAudio["Noise Buffer &<br/>Shatter Transient"]
     end
 ```
 
