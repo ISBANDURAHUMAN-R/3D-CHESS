@@ -19,36 +19,36 @@ Wizard's Chess 3D is a browser-based three-dimensional chess game set inside a v
 ## ◆ System Architecture
 ```mermaid
 graph TD
-    subgraph UIControls ["User Interaction Layer"]
-        MouseRay["Raycaster 3D Picking"] --> Selection["Piece Selection &<br/>Move Target"]
-        CamControl["Orbit Controls & Presets"] --> Camera["Perspective Camera"]
+    subgraph UIControls ["&nbsp; User Interaction Layer &nbsp;"]
+        MouseRay["&nbsp; Raycaster 3D &nbsp;<br/>&nbsp; Picking &nbsp;"] --> Selection["&nbsp; Piece Selection &nbsp;<br/>&nbsp; &amp; Move Target &nbsp;"]
+        CamControl["&nbsp; Orbit Controls &nbsp;<br/>&nbsp; &amp; Presets &nbsp;"] --> Camera["&nbsp; Perspective &nbsp;<br/>&nbsp; Camera &nbsp;"]
     end
 
-    subgraph ChessCore ["Rules & AI Validation"]
-        Selection --> RuleEngine["chess.js Rules Engine"]
-        MoveValidator{"Legal Move?"}
+    subgraph ChessCore ["&nbsp; Rules &amp; AI Validation &nbsp;"]
+        Selection --> RuleEngine["&nbsp; chess.js &nbsp;<br/>&nbsp; Rules Engine &nbsp;"]
+        MoveValidator{"&nbsp; Legal Move? &nbsp;"}
         RuleEngine --> MoveValidator
-        MoveValidator -- No --> Reject["Shake Animation &<br/>Error Tone"]
-        MoveValidator -- Yes --> MoveExecute["Execute State Mutation"]
-        TurnCheck{"Turn Complete?"}
+        MoveValidator -- No --> Reject["&nbsp; Shake Animation &nbsp;<br/>&nbsp; &amp; Error Tone &nbsp;"]
+        MoveValidator -- Yes --> MoveExecute["&nbsp; Execute State &nbsp;<br/>&nbsp; Mutation &nbsp;"]
+        TurnCheck{"&nbsp; Turn Done? &nbsp;"}
         MoveExecute --> TurnCheck
-        TurnCheck -- AI Mode --> MinimaxAI["Heuristic Minimax AI<br/>Alpha-Beta Pruning"]
+        TurnCheck -- AI Mode --> MinimaxAI["&nbsp; Heuristic Minimax &nbsp;<br/>&nbsp; Alpha-Beta Pruning &nbsp;"]
         MinimaxAI --> MoveExecute
     end
 
-    subgraph GraphicsEngine ["Three.js 3D Render Loop"]
-        MoveExecute --> PieceTween["GSAP / Linear Move<br/>Interpolation"]
-        CaptureCheck{"Piece Captured?"}
+    subgraph GraphicsEngine ["&nbsp; Three.js 3D Render Loop &nbsp;"]
+        MoveExecute --> PieceTween["&nbsp; GSAP / Linear &nbsp;<br/>&nbsp; Interpolation &nbsp;"]
+        CaptureCheck{"&nbsp; Captured? &nbsp;"}
         MoveExecute --> CaptureCheck
-        CaptureCheck -- Yes --> FractureSim["Debris Physics &<br/>Shatter FX"]
-        PieceTween --> SceneGraph["Gothic Cathedral<br/>Scene Graph"]
+        CaptureCheck -- Yes --> FractureSim["&nbsp; Debris Physics &nbsp;<br/>&nbsp; &amp; Shatter FX &nbsp;"]
+        PieceTween --> SceneGraph["&nbsp; Gothic Cathedral &nbsp;<br/>&nbsp; Scene Graph &nbsp;"]
         FractureSim --> SceneGraph
-        SceneGraph --> WebGL["WebGLRenderer Pass"]
+        SceneGraph --> WebGL["&nbsp; WebGLRenderer &nbsp;<br/>&nbsp; Pass &nbsp;"]
     end
 
-    subgraph AudioEngine ["Procedural Audio Synth"]
-        MoveExecute --> SlideAudio["Wood/Stone Slide<br/>Oscillator"]
-        FractureSim --> ImpactAudio["Noise Buffer &<br/>Shatter Transient"]
+    subgraph AudioEngine ["&nbsp; Procedural Audio Synth &nbsp;"]
+        MoveExecute --> SlideAudio["&nbsp; Wood / Stone &nbsp;<br/>&nbsp; Slide Oscillator &nbsp;"]
+        FractureSim --> ImpactAudio["&nbsp; Noise Buffer &amp; &nbsp;<br/>&nbsp; Shatter Transient &nbsp;"]
     end
 ```
 
