@@ -11,39 +11,65 @@
 ▣ Project Structure
 
 ```text
-```text
-3D-CHESS/
-├── .github/
-│   └── workflows/
-├── assets/
-│   └── banner.png
-├── .gitignore
-├── index.html
-├── LICENSE
-├── README.md
-└── wizard_s_chess_gothic_cathedral_3d.html
-```
+*No explicit structure section.*
 ```
 
 ❖ Key Features
 
-- Full standard FIDE chess rules validation using `chess.js`, covering legal moves, check, checkmate, castling, en passant, and pawn promotion.
-- Piece-shattering combat animations where captured pieces disintegrate into dynamic 3D physics debris.
-- Single-player mode against a heuristic minimax chess AI alongside a local two-player pass-and-play mode.
-- Real-time procedural audio synthesizer generating movement slides, impact crashes, and check alerts via the Web Audio API.
-- Orbital 3D camera controls with preset viewing perspectives (White, Black, Overhead, Free Orbit).
+*List features here.*
 
 ➵ Quick Start
 
-
+*Fast start instructions.*
 
 ⬢ Technologies Used
 
-- **3D Rendering:** Three.js (r128), WebGL, HTML5 Canvas
-- **Chess Logic & AI:** chess.js, Heuristic Minimax with Alpha-Beta Pruning
-- **UI & Audio:** Tailwind CSS, Web Audio API
+*List tech.*
 
 ➴ System Architecture
+
+```mermaid
+graph TD
+    subgraph UIControls ["User\nInteraction\nLayer"]
+        MouseRay["Raycaster\n3D<br/>Pic\nking"] --> Selection["Piece\nSelection<br/>\n& Move\nTarget"]
+        CamControl["Orbit\nControls<br/>&\nPreset\ns"] --> Camera["Perspective<br/>Camer\n\na"]
+    end
+
+    subgraph ChessCore ["Rules &\nAI\nValidation"]
+        Selection --> RuleEngine["chess.js<br/>Rules\nE\nngine"]
+        MoveValidator{"Legal Move?"}
+        RuleEngine --> MoveValidator
+        MoveValidator -- No --> Reject["Shake\nAnimation<br/>\n& Error\nTone"]
+        MoveValidator -- Yes --> MoveExecute["Execute\nState<br/>Mu\ntation"]
+        TurnCheck{"Turn Done?"}
+        MoveExecute --> TurnCheck
+        TurnCheck -- AI Mode --> MinimaxAI["Heuristic\nMinimax<br\n/>Alpha-Beta\nPruning"]
+        MinimaxAI --> MoveExecute
+    end
+
+    subgraph GraphicsEngine ["Three.js Render Loop"]
+        MoveExecute --> PieceTween["GSAP\n/\nLinear<br/>Interpol\nati\non"]
+        CaptureCheck{"Captured?"}
+        MoveExecute --> CaptureCheck
+        CaptureCheck -- Yes --> FractureSim["Debris\nPhysics<br/>&\nShatter\nFX"]
+        PieceTween --> SceneGraph["Gothic\nCathedral<br/\n>Scene\nGraph"]
+        FractureSim --> SceneGraph
+        SceneGraph --> WebGL["WebGLRenderer<br/>Pas\n\ns"]
+    end
+
+    subgraph AudioEngine ["Procedural\nAudio\nSynth"]
+        MoveExecute --> SlideAudio["Wood\n/\nStone<br/>Slide\nOs\ncillator"]
+        FractureSim --> ImpactAudio["Noise\nBuffer\n&<br/>Shatter\\nnTransient"]
+    end
+```
+
+```mermaid
+flowchart LR
+    Init["Load\nCathedral<br/>&\nIniti\nalize Board"] --> Pick["Select\nPiece\nvia<br/>3D\nRaycaster"]
+    Pick --> Validate["Validate\nMove<br/>wi\nth\nchess.js"]
+    Validate --> Animate["Tween\nPiece\n&<br/>Shatter\n\nCaptures"]
+    Animate --> AITurn["Compute\nMinimax<br/>\nAI\nResponse"]
+```
 
 ```mermaid
 graph TD
@@ -90,12 +116,11 @@ flowchart LR
 
 ⟡ Requirements
 
-- Modern web browser with WebGL 2.0 support (Chrome, Edge, Firefox, Safari)
-- Python 3 or Node.js (optional, for local HTTP serving)
+*Specify requirements.*
 
 ▲ Installation
 
-
+*Installation steps.*
 
 ※ Developer
 
