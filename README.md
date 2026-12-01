@@ -1,77 +1,121 @@
+# ◈ Wizard's Chess 3D — Gothic Cathedral
+
 <p align="center">
   <img src="assets/banner.png" alt="3D-CHESS Banner" width="100%">
 </p>
 
-# ◈ Wizard's Chess 3D — Gothic Cathedral
+<p align="center">
+  A cinematic 3D chess experience set inside a gothic cathedral, featuring intelligent AI and spectacular piece-shattering effects.
+</p>
 
-[![CI](https://github.com/ISBANDURAHUMAN-R/3D-CHESS/actions/workflows/ci.yml/badge.svg)](https://github.com/ISBANDURAHUMAN-R/3D-CHESS/actions/workflows/ci.yml)
+<p align="center">
+  <a href="https://github.com/ISBANDURAHUMAN-R/3D-CHESS/actions/workflows/ci.yml">
+    <img src="https://github.com/ISBANDURAHUMAN-R/3D-CHESS/actions/workflows/ci.yml/badge.svg" alt="CI">
+  </a>
+</p>
 
-## ◆ About the Project
-Wizard's Chess 3D is a browser-based three-dimensional chess game set inside a vaulted gothic cathedral rendered with Three.js and WebGL. It pairs complete standard chess rules enforcement with cinematic piece-shattering capture animations and real-time procedural audio synthesis.
+<p align="center">
+  <img src="https://img.shields.io/badge/Three.js-r128-black?style=for-the-badge&logo=threedotjs&logoColor=white">
+  <img src="https://img.shields.io/badge/WebGL-2.0-red?style=for-the-badge">
+  <img src="https://img.shields.io/badge/JavaScript-ES6+-yellow?style=for-the-badge&logo=javascript&logoColor=black">
+  <img src="https://img.shields.io/badge/chess.js-Rules_Engine-green?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-Styling-blue?style=for-the-badge&logo=tailwindcss&logoColor=white">
+</p>
+
+---
+
+
+## ✴︎ About
+
+Wizard's Chess 3D is a browser-based three-dimensional chess game set inside a vaulted gothic cathedral. Built with Three.js and WebGL, it combines standard chess rule enforcement with cinematic capture animations and real-time procedural audio synthesis.
+
+The experience features intelligent chess AI, immersive 3D camera controls, and dynamic piece-shattering effects that transform every capture into a visual spectacle.
 
 ## ❖ Key Features
-- Full standard FIDE chess rules validation using `chess.js`, covering legal moves, check, checkmate, castling, en passant, and pawn promotion.
-- Piece-shattering combat animations where captured pieces disintegrate into dynamic 3D physics debris.
-- Single-player mode against a heuristic minimax chess AI alongside a local two-player pass-and-play mode.
-- Real-time procedural audio synthesizer generating movement slides, impact crashes, and check alerts via the Web Audio API.
-- Orbital 3D camera controls with preset viewing perspectives (White, Black, Overhead, Free Orbit).
 
-## ◆ System Architecture
+- **Complete Chess Rules:** Standard FIDE chess rules powered by `chess.js`, including legal moves, check, checkmate, castling, en passant, and pawn promotion.
+- **3D Capture Effects:** Captured pieces disintegrate into dynamic physics debris through cinematic shattering animations.
+- **Chess AI:** Single-player mode against a heuristic minimax AI with alpha-beta pruning.
+- **Local Multiplayer:** Two-player pass-and-play mode.
+- **Procedural Audio:** Real-time Web Audio API synthesis for movement, impact, and check alerts.
+- **Orbital Camera:** Interactive 3D camera with White, Black, Overhead, and Free Orbit perspectives.
+- **Gothic Environment:** Immersive cathedral setting rendered through Three.js and WebGL.
+
+## ➴ System Architecture
+
 ```mermaid
-graph TD
-    subgraph UIControls ["&nbsp; User Interaction Layer &nbsp;"]
-        MouseRay["&nbsp; Raycaster 3D &nbsp;<br/>&nbsp; Picking &nbsp;"] --> Selection["&nbsp; Piece Selection &nbsp;<br/>&nbsp; &amp; Move Target &nbsp;"]
-        CamControl["&nbsp; Orbit Controls &nbsp;<br/>&nbsp; &amp; Presets &nbsp;"] --> Camera["&nbsp; Perspective &nbsp;<br/>&nbsp; Camera &nbsp;"]
-    end
-
-    subgraph ChessCore ["&nbsp; Rules &amp; AI Validation &nbsp;"]
-        Selection --> RuleEngine["&nbsp; chess.js &nbsp;<br/>&nbsp; Rules Engine &nbsp;"]
-        MoveValidator{"&nbsp; Legal Move? &nbsp;"}
-        RuleEngine --> MoveValidator
-        MoveValidator -- No --> Reject["&nbsp; Shake Animation &nbsp;<br/>&nbsp; &amp; Error Tone &nbsp;"]
-        MoveValidator -- Yes --> MoveExecute["&nbsp; Execute State &nbsp;<br/>&nbsp; Mutation &nbsp;"]
-        TurnCheck{"&nbsp; Turn Done? &nbsp;"}
-        MoveExecute --> TurnCheck
-        TurnCheck -- AI Mode --> MinimaxAI["&nbsp; Heuristic Minimax &nbsp;<br/>&nbsp; Alpha-Beta Pruning &nbsp;"]
-        MinimaxAI --> MoveExecute
-    end
-
-    subgraph GraphicsEngine ["&nbsp; Three.js 3D Render Loop &nbsp;"]
-        MoveExecute --> PieceTween["&nbsp; GSAP / Linear &nbsp;<br/>&nbsp; Interpolation &nbsp;"]
-        CaptureCheck{"&nbsp; Captured? &nbsp;"}
-        MoveExecute --> CaptureCheck
-        CaptureCheck -- Yes --> FractureSim["&nbsp; Debris Physics &nbsp;<br/>&nbsp; &amp; Shatter FX &nbsp;"]
-        PieceTween --> SceneGraph["&nbsp; Gothic Cathedral &nbsp;<br/>&nbsp; Scene Graph &nbsp;"]
-        FractureSim --> SceneGraph
-        SceneGraph --> WebGL["&nbsp; WebGLRenderer &nbsp;<br/>&nbsp; Pass &nbsp;"]
-    end
-
-    subgraph AudioEngine ["&nbsp; Procedural Audio Synth &nbsp;"]
-        MoveExecute --> SlideAudio["&nbsp; Wood / Stone &nbsp;<br/>&nbsp; Slide Oscillator &nbsp;"]
-        FractureSim --> ImpactAudio["&nbsp; Noise Buffer &amp; &nbsp;<br/>&nbsp; Shatter Transient &nbsp;"]
-    end
+flowchart TD
+    A["User Interaction"] --> B["3D Raycasting & Selection"]
+    A --> C["Camera Controls"]
+    B --> D["Chess Rules Engine"]
+    D --> E{"Legal Move?"}
+    E -->|No| F["Reject Move & Error Feedback"]
+    E -->|Yes| G["Update Chess State"]
+    G --> H{"AI Turn?"}
+    H -->|Yes| I["Minimax AI"]
+    I --> G
+    H -->|No| J["3D Animation Engine"]
+    G --> K{"Piece Captured?"}
+    K -->|Yes| L["Shatter & Debris Effects"]
+    K -->|No| J
+    L --> M["Three.js Scene"]
+    J --> M
+    M --> N["WebGL Renderer"]
+    G --> O["Procedural Audio Engine"]
+    O --> P["Web Audio API"]
 ```
 
-## ⬢ Technologies Used
-- Three.js (r128)
-- WebGL & HTML5 Canvas
-- chess.js
-- Tailwind CSS
-- Web Audio API
+## ➵ Quick Start
 
-## § Requirements
-- Modern web browser with WebGL 2.0 support (Chrome, Edge, Firefox, Safari)
+Run the project locally using a development server:
 
-## ▲ Installation & Execution
 ```bash
-# Serve locally via Python
 python -m http.server 8000
+```
 
-# Or serve via Node.js
+Alternatively, use Node.js:
+
+```bash
 npx serve .
 ```
-Open `http://localhost:8000` in your web browser.
+
+Open the displayed local server address in your browser.
+
+## ⬢ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Three.js (r128) | 3D rendering and scene management |
+| WebGL | Hardware-accelerated graphics |
+| HTML5 Canvas | Rendering surface |
+| chess.js | Chess rules and move validation |
+| Tailwind CSS | User interface styling |
+| Web Audio API | Procedural sound synthesis |
+| JavaScript | Game logic and interactions |
+| GSAP | Animation interpolation |
+
+## ⟡ Requirements
+
+- Modern web browser with WebGL 2.0 support.
+- Chrome, Edge, Firefox, or Safari.
+- Python 3 or Node.js for local development server.
+
+## ▲ Installation
+
+```bash
+git clone https://github.com/ISBANDURAHUMAN-R/3D-CHESS.git
+
+cd 3D-CHESS
+
+python -m http.server 8000
+```
+
+Visit `http://localhost:8000` in your browser.
 
 ## ※ Developer
-Developer: ISBANDU RAHUMAN R  
-GitHub: https://github.com/ISBANDURAHUMAN-R
+
+**Created, Developed & Owned by Isbandu Rahuman R**
+
+GitHub: [ISBANDURAHUMAN-R](https://github.com/ISBANDURAHUMAN-R)
+
+An independently developed 3D chess experience combining traditional chess strategy, intelligent AI, and cinematic WebGL graphics.
