@@ -6,8 +6,11 @@
 
 <p align="center">
   A cinematic 3D chess experience set inside a gothic cathedral, featuring intelligent AI and spectacular piece-shattering effects.
+</p><p align="center">
+  <a href="https://isbandurahuman-r.github.io/3D-CHESS/">
+    <img src="https://img.shields.io/badge/PLAY-LIVE_CHESS-DC143C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Play Wizard's Chess 3D">
+  </a>
 </p>
-
 <p align="center">
   <a href="https://github.com/ISBANDURAHUMAN-R/3D-CHESS/actions/workflows/ci.yml">
     <img src="https://github.com/ISBANDURAHUMAN-R/3D-CHESS/actions/workflows/ci.yml/badge.svg" alt="CI">
